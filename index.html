@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SKart — Where Shopping Made Simple</title>
+  <meta name="description" content="SkMart — modern HTML/CSS/JS e-commerce demo with products, filters and local cart." />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#">SKart<span class="dot">.</span></a>
+
+      <div class="search-bar">
+        <input id="search-input" type="search" placeholder="Search products, brands and more" aria-label="Search products">
+      </div>
+
+      <nav class="header-actions" aria-label="Header actions">
+        <div class="categories" id="category-filters" aria-label="Filter by category">
+          <!-- JS injects -->
+        </div>
+        <button id="cart-btn" class="cart-btn" aria-label="Open cart">Cart (<span id="cart-count">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-slider" id="heroSlider" aria-label="Promoted banners">
+      <div class="slides">
+        <div class="slide active">
+          <img src="tv banner.jpeg" alt="TV Sale - Big discounts">
+          <div class="caption">
+            <h3>Big Sale — Up to <strong>50% Off</strong></h3>
+            <p>Top electronics and accessories — limited time.</p>
+            <a class="btn primary" href="#products">Shop Now</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="fashion banner1.jpeg" alt="Fashion trends">
+          <div class="caption">
+            <h3>Fresh Fashion Picks</h3>
+            <p>Style essentials for every season.</p>
+            <a class="btn primary" href="#products">Browse Fashion</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="gadgets banner.jpeg" alt="Gadgets and accessories">
+          <div class="caption">
+            <h3>Gadgets & Accessories</h3>
+            <p>Smart devices and everyday tech.</p>
+            <a class="btn primary" href="#products">Explore</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="home essentials.jpeg" alt="Home essentials">
+          <div class="caption">
+            <h3>Home Essentials</h3>
+            <p>Comfort & style for your living space.</p>
+            <a class="btn primary" href="#products">Shop Home</a>
+          </div>
+        </div>
+      </div>
+      <button class="nav prev" data-action="prev" aria-label="Previous slide">‹</button>
+      <button class="nav next" data-action="next" aria-label="Next slide">›</button>
+      <div class="dots" role="tablist" aria-label="Slider dots"></div>
+    </section>
+    <section class="top-hero">
+      <h1>Discover everything you love — all in one place.</h1>
+      <p class="lead">A modern e-commerce demo — lightweight, responsive, and built with pure HTML/CSS/JS.</p>
+    </section>
+    <section class="products-section" id="products">
+      <aside class="sidebar" aria-label="Sidebar filters">
+        <h3>Categories</h3>
+        <div id="sidebar-cats"></div>
+        <h3>Sort</h3>
+        <select id="sort-select" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </aside>
+      <section class="product-grid-wrapper" aria-live="polite">
+        <div id="product-grid" class="product-grid">
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <h2>©<span id="year"></span><strong> SKart</strong></h2></div></div></div>
+      <div class="footer-right"><h2><strong>made with ❤️· </strong></h2><a href="#" aria-label="Contact">Contact</a></div>
+    </div>
+  </footer>
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="cart-heading">
+    <div class="modal-panel">
+      <header class="modal-header">
+        <h2 id="cart-heading">Your Cart</h2>
+        <button id="close-modal" aria-label="Close cart">✕</button>
+      </header>
+      <div id="modal-body" class="modal-body">
+        <p class="muted">Cart is empty. Add items from the product grid.</p>
+      </div>
+      <footer class="modal-footer">
+        <div class="total">Total: <strong id="cart-total">$0.00</strong></div>
+        <div class="modal-actions">
+          <button id="checkout" class="btn primary">Checkout</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script defer src="app.js"></script>
+</body>
+</html>
